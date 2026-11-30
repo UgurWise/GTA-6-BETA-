@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA 6 Troll Mini Game</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101510;color:#fff;font-family:Arial,sans-serif;display:grid;place-items:center;text-align:center}
+.card{width:min(92vw,520px);padding:28px;background:#1a211a;border:1px solid #395239;border-radius:18px;box-shadow:0 12px 40px #0008}
+h1{margin:0 0 12px;color:#79ef68;font-size:clamp(26px,6vw,42px)}
+p{color:#c6d1c4}
+#count{font-size:58px;font-weight:900;margin:14px}
+button{border:0;border-radius:12px;padding:16px 25px;font-size:20px;font-weight:800;cursor:pointer}
+#tap{background:#78ed65;color:#10220d;width:100%;margin:12px 0}
+#start,#again{background:#eee;color:#171717}
+button:disabled{opacity:.5;cursor:default}
+#status{min-height:28px;font-weight:bold}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.333);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#overlay.show{display:flex}
+#scareFace{font-size:min(42vw,260px);line-height:1;animation:pop .28s ease-out}
+#scareText{font-size:clamp(28px,7vw,58px);font-weight:900;color:#fff;text-shadow:0 0 16px #f00;margin-top:10px}
+@keyframes pop{0%{transform:scale(.08) rotate(-18deg)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>GTA 6 TROLL OYUNU 😂</h1>
+  <p>5 saniyədə 7 klik et! Qalib gəlsən də, uduzsan da oyunun sonunda troll səni gözləyir 😈</p>
+  <div id="count">0</div>
+  <button id="start" onclick="startGame()">OYUNA BAŞLA</button>
+  <button id="tap" onclick="tap()" disabled>TEZ-TEZ BAS!</button>
+  <div id="status">Başlamağa hazırsan?</div>
+</div>
+<div id="overlay">
+  <div id="scareFace">😱</div>
+  <div id="scareText">TROLL OLDUUN!</div>
+  <button id="again" onclick="closeScare()">YENİDƏN OYNA</button>
+</div>
+<script>
+let clicks=0, timer=null, running=false;
+const countEl=document.getElementById('count');
+const statusEl=document.getElementById('status');
+const tapBtn=document.getElementById('tap');
+function startGame(){
+  clicks=0; countEl.textContent=clicks; running=true;
+  document.getElementById('start').disabled=true;
+  tapBtn.disabled=false; statusEl.textContent='5 saniyə! Başla!';
+  timer=setTimeout(endGame,5000);
+}
+function tap(){
+  if(!running)return;
+  clicks++; countEl.textContent=clicks;
+}
+function endGame(){
+  running=false; tapBtn.disabled=true; document.getElementById('start').disabled=false;
+  const won=clicks>=7;
+  statusEl.textContent=won?'QALİB OLDUN! 😎':'UDUZDUN! 😅';
+  document.getElementById('scareText').textContent=won?'QALİB OLDUN… AMMA TROLL!':'UDUZDUN… TROLL OLDUUN!';
+  document.getElementById('overlay').classList.add('show');
+}
+function closeScare(){
+  document.getElementById('overlay').classList.remove('show');
+  statusEl.textContent='Yenidən oynamaq üçün başla!';
+}
+</script>
+</body>
+</html>
